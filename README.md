@@ -1,5 +1,13 @@
 # Survival Analysis Project
-This repository contains an R Shiny application designed to perform and visualize survival analysis, particularly in the context of COVID-19 infection. The application includes various tables, plots, and statistical analyses to provide a comprehensive understanding of survival data.
+A Shiny app Tiffany Hsieh, Bowen Chen and I built in December 2021 as the final project for Methods in Biostatistics. It explains basic survival analysis without much maths and then applies it to the practice dataset from the USG COVID-19 Response Team / CoVPN vaccine efficacy trial (Gilbert, Fong et al., figshare 2020): 30,000 simulated participants, half vaccinated, with time to infection by day 57.
+
+## What the data show
+
+I re-ran the analysis in Nov 2026 (R 4.6.2, `survival` package). By day 57 there were 1,053 infections among 15,000 placebo participants (7.0%) and 57 among 15,000 vaccinated (0.4%). A Cox model gives a hazard ratio of 0.05 (95% CI 0.04 to 0.07), so vaccine efficacy of about 95%, and the log-rank test is decisive (chi-squared 959 on 1 df). The data are simulated for practising the trial's analysis plan, so the 95% was built into the practice set. It isn't a finding about any real vaccine.
+
+## Data
+
+`COVID_VEtrial_practicedata_primarystage1.csv` is the CoVPN practice file (about 6 MB). An identical copy named `_old` used to sit next to it; I removed it in Nov 2026.
 
 ## Features
 
@@ -17,25 +25,13 @@ The application includes the following features:
 
 ## Installation
 
-To run the application, you will need to have R and RStudio installed on your machine.
-
-Once you have R and RStudio installed, you can clone this repository to your local machine using the following command in your terminal:
-
-```
-git clone https://github.com/fuchsfranklin/Survival-Analysis-Project.git
+```r
+install.packages(c("shiny", "shinythemes", "ggplot2", "transformr", "tidyr", "plotly", "ggthemes", "DT",
+                   "survival", "survminer", "dplyr", "tidyverse", "haven", "gt", "gtsummary", "knitr"))
+shiny::runApp("Survival_Visual_Project.R")
 ```
 
-Then, open the R Shiny application file in RStudio and click "Run App" to start the application.
-
-### Usage
-
-The application is designed to be intuitive and easy to use. Simply input the parameters for the distribution functions and the app will generate the corresponding plots and tables. You can hover over the plots to see more detailed information.
-
-### Contributing
-Contributions are welcome! Please fork this repository and create a pull request with your changes.
+The app file loads and builds on R 4.6.2. The distribution tabs take parameters from the sidebar, and the plots are interactive (plotly).
 
 ### References
-This project uses data and methods from various sources. All sources are properly cited in the "References" section of the application.
-
-### Contact
-If you have any questions or feedback, please open an issue on this repository.
+The References tab in the app lists the papers, books and course pages we used.
